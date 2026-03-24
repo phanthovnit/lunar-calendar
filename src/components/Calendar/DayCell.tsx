@@ -24,7 +24,7 @@ export function DayCell({ date, onSelect }: DayCellProps) {
   const isSaturday = date.getDay() === 6;
   const isWeekend = isSunday || isSaturday;
 
-  const holiday = getHolidayName(lunar.lunarDate.month, lunar.lunarDate.day);
+  const holiday = getHolidayName(lunar.lunar.month, lunar.lunar.day);
   const noteIndicator = hasNote(date);
 
   return (
@@ -57,11 +57,11 @@ export function DayCell({ date, onSelect }: DayCellProps) {
 
       <div className={cn(
         "text-sm",
-        lunar.lunarDate.isLeapMonth && "text-orange-600",
+        lunar.lunar.isLeapMonth && "text-orange-600",
         !isCurrentMonth && "text-muted-foreground/60"
       )}>
-        {lunar.lunarDate.day}/{lunar.lunarDate.month}
-        {lunar.lunarDate.isLeapMonth && <span className="text-xs ml-1">(N)</span>}
+        {lunar.lunar.day}/{lunar.lunar.month}
+        {lunar.lunar.isLeapMonth && <span className="text-xs ml-1">(N)</span>}
       </div>
 
       {holiday && (

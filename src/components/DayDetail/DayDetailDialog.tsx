@@ -30,7 +30,7 @@ export function DayDetailDialog({ date, open, onOpenChange }: DayDetailDialogPro
   if (!date) return null;
 
   const lunar = gregorianToLunar(date);
-  const holiday = getHolidayName(lunar.lunarDate.month, lunar.lunarDate.day);
+  const holiday = getHolidayName(lunar.lunar.month, lunar.lunar.day);
   const luckyHours = getLuckyHours(date);
   const luckyCount = countLuckyHours(luckyHours);
   const existingNote = getNote(date);
@@ -69,13 +69,13 @@ export function DayDetailDialog({ date, open, onOpenChange }: DayDetailDialogPro
             <Moon className="h-5 w-5 mt-0.5 text-primary" />
             <div>
               <div className="font-semibold">
-                Âm lịch: {lunar.lunarDate.day}/{lunar.lunarDate.month}
-                {lunar.lunarDate.isLeapMonth && (
+                Âm lịch: {lunar.lunar.day}/{lunar.lunar.month}
+                {lunar.lunar.isLeapMonth && (
                   <Badge variant="secondary" className="ml-2">Nhuận</Badge>
                 )}
               </div>
               <div className="text-sm text-muted-foreground">
-                Năm {lunar.lunarYearName}
+                Năm {lunar.canChi.year}
               </div>
             </div>
           </div>

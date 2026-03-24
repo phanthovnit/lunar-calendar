@@ -8,9 +8,9 @@ declare module "lunar-calendar" {
   }
 
   interface SolarResult {
-    solarDay: number;
-    solarMonth: number;
-    solarYear: number;
+    day: number;
+    month: number;
+    year: number;
   }
 
   interface LunarCalendar {

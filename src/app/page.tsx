@@ -4,6 +4,7 @@ import { useState } from "react";
 import { CalendarProvider, useCalendar } from "@/context/CalendarContext";
 import { CalendarHeader, CalendarGrid } from "@/components/Calendar";
 import { DayDetailDialog } from "@/components/DayDetail";
+import Link from "next/link";
 
 function CalendarApp() {
   const { selectedDate, setSelectedDate } = useCalendar();
@@ -41,6 +42,23 @@ function CalendarApp() {
           open={dialogOpen}
           onOpenChange={handleDialogOpenChange}
         />
+
+        <div className="mt-12 pt-8 border-t border-border grid grid-cols-1 md:grid-cols-2 gap-4">
+          <Link 
+            href="/doi-ngay-duong-sang-am"
+            className="p-4 rounded-xl border border-border bg-card hover:bg-accent transition-colors"
+          >
+            <span className="font-semibold block text-primary">Đổi Ngày Dương Sang Âm</span>
+            <span className="text-sm text-muted-foreground">Chuyển đổi lịch dương sang âm lịch Việt Nam</span>
+          </Link>
+          <Link 
+            href="/doi-ngay-am-sang-duong"
+            className="p-4 rounded-xl border border-border bg-card hover:bg-accent transition-colors"
+          >
+            <span className="font-semibold block text-primary">Đổi Ngày Âm Sang Dương</span>
+            <span className="text-sm text-muted-foreground">Chuyển đổi lịch âm sang dương lịch chính xác</span>
+          </Link>
+        </div>
       </div>
     </div>
   );
